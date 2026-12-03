@@ -1,131 +1,229 @@
-
 <!doctype html>
 <html lang="bn">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#170d2d">
 <title>PANEL SHOP PRO</title>
 <style>
-:root{--purple:#7138dc;--pink:#ef1680;--ink:#171a25;--muted:#6b7280;--line:#e7e8ef;--bg:#f7f7fb;--green:#20a35b}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif}
-button,input,select{font:inherit}
-button{cursor:pointer;border:0}
-.app{max-width:760px;margin:auto;background:white;min-height:100vh;padding-bottom:92px;box-shadow:0 0 35px #1111}
-.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #eee;padding:12px 16px;display:flex;align-items:center;gap:10px}
-.brand{display:flex;align-items:center;gap:8px;flex:1;font-weight:900;font-size:20px;color:#15213a}
-.brand span{color:var(--purple)}
-.brand small{font-size:10px;color:#8b8b98}
-.pill{border-radius:30px;padding:10px 13px;background:#fff0f7;color:var(--pink);font-weight:800;border:1px solid #ffd1e7}
-.avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--purple);color:#fff;font-weight:800}
-.banner{margin:14px;border-radius:22px;background:linear-gradient(125deg,#180f35,#4821a6 55%,#f51b86);color:#fff;min-height:190px;padding:20px;display:flex;align-items:center;position:relative;overflow:hidden}
-.banner .copy{position:relative;z-index:1;max-width:75%}
-.banner .eyebrow{font-size:11px;font-weight:900;color:#cfc0ff;letter-spacing:1.5px}
-.banner h1{font-size:clamp(27px,7vw,42px);line-height:1.08;margin:9px 0}
-.banner p{font-size:13px;color:#e8ddff}
-.banner .symbol{position:absolute;right:15px;bottom:18px;font-size:65px}
-.dots{display:flex;justify-content:center;gap:8px;margin:12px}
-.dots i{width:8px;height:8px;background:#d7dce5;border-radius:50%}
-.categories{display:flex;gap:10px;overflow:auto;padding:12px 14px 18px}
-.cat{white-space:nowrap;border:1.5px solid #e2e4ec;border-radius:28px;padding:12px 17px;background:white;font-weight:850}
-.cat.active{background:var(--purple);color:#fff;border-color:var(--purple)}
-.section-title{display:flex;align-items:center;gap:10px;margin:8px 15px 14px;font-size:22px;font-weight:950}
-.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px}
-.product{border:1px solid #e9e4f4;border-radius:20px;overflow:hidden;background:#fff;min-width:0}
-.product-art{height:150px;display:grid;place-items:center;color:white;font-size:55px;background:linear-gradient(135deg,#151a2b,#6224b8)}
-.product-content{padding:12px}
-.product-name{font-weight:850;font-size:14px;min-height:38px}
-.price{color:#169653;font-size:21px;font-weight:950;margin:8px 0}
-.add{width:100%;border-radius:12px;background:#f0eaff;color:var(--purple);padding:10px;font-weight:900}
-.help{position:fixed;right:18px;bottom:104px;border-radius:50%;width:58px;height:58px;background:#fff;color:var(--pink);font-size:25px;z-index:6}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);background:#fff;border-top:1px solid #e8e8ef;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 8px;z-index:7}
-.navbtn{background:transparent;color:#252b3b;font-size:11px;font-weight:750;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}
-.navbtn b{font-size:23px}
-.navbtn.active{color:var(--purple)}
-.navbtn.plus b{width:56px;height:56px;border-radius:50%;margin-top:-30px;background:var(--purple);color:white;display:grid;place-items:center;border:5px solid white}
-.panel{display:none;margin:18px 14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}
-.panel.show{display:block}
-.panel h2{margin:0 0 12px}
-.field{display:block;margin:12px 0 5px;color:#52596b;font-size:13px;font-weight:700}
-.panel input,.panel select{width:100%;border:1px solid #dfe2eb;border-radius:10px;padding:12px;background:#fafbff;color:#171a25}
-.primary{background:var(--purple);color:white;border-radius:12px;padding:12px 16px;font-weight:850}
-.secondary{background:#edf0f6;color:#202638;border-radius:10px;padding:10px 12px;font-weight:800}
-.notice{background:#fff8e8;border-left:4px solid #f1a42b;padding:12px;border-radius:8px;color:#71531d;font-size:12px;line-height:1.6;margin-top:12px}
-.order{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.7}
-.muted{color:var(--muted);font-size:13px}
-[hidden]{display:none!important}
-@media(min-width:600px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
+:root{--purple:#7138dc;--pink:#ef1680;--ink:#171a25;--muted:#6b7280;--line:#e7e8ef;--bg:#f6f4fb;--green:#159653;--dark:#170d2d}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif}button,input,select,textarea{font:inherit}button{cursor:pointer;border:0}.app{max-width:900px;margin:auto;background:#fff;min-height:100vh;padding-bottom:90px;box-shadow:0 0 35px #1111}.top{position:sticky;top:0;z-index:10;background:#fff;border-bottom:1px solid #eee;padding:10px 14px;display:flex;align-items:center;gap:10px}.admin-avatar,.customer-avatar{width:42px;height:42px;border-radius:50%;object-fit:cover;background:#7138dc;border:2px solid #eee;flex:none}.brand{flex:1;font-weight:950;font-size:clamp(15px,4vw,21px);color:#192039;letter-spacing:.2px}.brand span{color:var(--purple)}.cart-pill{border-radius:25px;padding:9px 12px;background:#fff0f7;color:var(--pink);font-weight:850;border:1px solid #ffd1e7}.banner{margin:14px;border-radius:22px;background:linear-gradient(125deg,#180f35,#4821a6 55%,#f51b86);color:#fff;min-height:180px;padding:20px;display:flex;align-items:center;position:relative;overflow:hidden}.banner .copy{position:relative;z-index:1;max-width:78%}.eyebrow{font-size:11px;font-weight:900;color:#d5c8ff;letter-spacing:1.3px}.banner h1{font-size:clamp(26px,7vw,40px);line-height:1.1;margin:9px 0}.banner p{font-size:13px;color:#eee3ff}.symbol{position:absolute;right:16px;bottom:18px;font-size:65px}.categories{display:flex;gap:9px;overflow:auto;padding:12px 14px 18px}.cat{white-space:nowrap;border:1.5px solid #e2e4ec;border-radius:28px;padding:11px 16px;background:#fff;font-weight:850}.cat.active{background:var(--purple);color:#fff;border-color:var(--purple)}.section-title{margin:8px 15px 14px;font-size:21px;font-weight:950}.products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px}.product{border:1px solid #e9e4f4;border-radius:18px;overflow:hidden;background:#fff;min-width:0}.product-art{height:145px;display:grid;place-items:center;color:white;font-size:50px;background:linear-gradient(135deg,#151a2b,#6224b8);overflow:hidden}.product-art img{width:100%;height:100%;object-fit:cover}.product-content{padding:12px}.product-name{font-weight:900;font-size:14px;overflow-wrap:anywhere}.product-desc{font-size:12px;color:#687084;margin-top:5px;white-space:pre-wrap}.price{color:var(--green);font-size:20px;font-weight:950;margin:8px 0}.btn{border-radius:11px;padding:10px 12px;font-weight:850}.primary{background:var(--purple);color:#fff}.secondary{background:#edf0f6;color:#202638}.danger{background:#fff0f0;color:#b42318}.outline{background:#fff;border:1px solid #ddd;color:#333}.full{width:100%;margin-top:7px}.setup{background:#fff0f7;color:#b20d62}.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(900px,100%);background:#fff;border-top:1px solid #e8e8ef;display:grid;grid-template-columns:repeat(5,1fr);padding:7px 5px calc(7px + env(safe-area-inset-bottom));z-index:11}.navbtn{background:transparent;color:#34394a;font-size:11px;font-weight:800;padding:4px 1px;display:flex;flex-direction:column;align-items:center;gap:3px}.navbtn b{font-size:21px}.navbtn.active{color:var(--purple)}.panel{display:none;margin:17px 14px;padding:15px;border:1px solid var(--line);border-radius:17px;background:#fff}.panel.show{display:block}.panel h2{margin:0 0 12px;font-size:20px}.field{display:block;margin:11px 0 5px;color:#52596b;font-size:13px;font-weight:800}.panel input,.panel select,.panel textarea{width:100%;border:1px solid #dfe2eb;border-radius:10px;padding:11px;background:#fafbff;color:#171a25}.panel textarea{min-height:82px;resize:vertical}.muted{color:var(--muted);font-size:13px}.notice{background:#fff8e8;border-left:4px solid #f1a42b;padding:11px;border-radius:8px;color:#71531d;font-size:12px;line-height:1.6;margin:10px 0}.card{border:1px solid #e7e4ef;border-radius:13px;padding:12px;margin:10px 0}.row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.row>*{flex:1}.order{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.7}.badge{display:inline-block;border-radius:20px;padding:3px 9px;background:#f0eaff;color:#5927b0;font-size:11px;font-weight:850}.empty{text-align:center;padding:25px 10px;color:#7b8190;font-size:13px}.help{position:fixed;right:15px;bottom:102px;border-radius:50%;width:54px;height:54px;background:#fff;color:var(--pink);font-size:24px;z-index:9;box-shadow:0 3px 16px #0002}[hidden]{display:none!important}@media(min-width:600px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}@media(min-width:820px){.products{grid-template-columns:repeat(4,minmax(0,1fr))}}
 </style>
 </head>
 <body>
 <div class="app">
 <header class="top">
- <div class="brand">PANEL <span>BAZAR</span><small>.COM</small></div>
- <button class="pill" onclick="cartView()">▣ ৳<span id="wallet">0</span></button>
- <div class="avatar">PS</div>
+ <img class="admin-avatar" id="adminAvatar" src="https://github.com/noyonkhan1438-dotcom.png" alt="Admin">
+ <div class="brand">PANEL <span>SHOP PRO</span></div>
+ <button class="cart-pill" onclick="showPanel('checkout')">▣ ৳<span id="cartCount">0</span></button>
+ <img class="customer-avatar" id="customerAvatar" src="" alt="Customer" hidden>
 </header>
-<section class="banner">
- <div class="copy">
-  <div class="eyebrow">PANEL SHOP PRO • DIGITAL STORE</div>
-  <h1>আপনার পছন্দের<br>গেমিং রিসোর্স</h1>
-  <p>সহজ অর্ডার • দ্রুত সাপোর্ট • নিরাপদ পেমেন্ট</p>
- </div>
- <div class="symbol">🎮</div>
-</section>
-<div class="dots"><i></i><i></i><i></i><i></i></div>
+<section class="banner"><div class="copy"><div class="eyebrow">PANEL SHOP PRO • DIGITAL STORE</div><h1>আপনার পছন্দের<br>গেমিং রিসোর্স</h1><p>সহজ অর্ডার • দ্রুত সাপোর্ট • নিরাপদ পেমেন্ট</p></div><div class="symbol">🎮</div></section>
 <nav class="categories">
- <button class="cat active" onclick="filterProducts('NON ROOT',this)">NON ROOT</button>
- <button class="cat" onclick="filterProducts('ROOT',this)">♛ ROOT</button>
- <button class="cat" onclick="filterProducts('IPHONE',this)"> IPHONE</button>
- <button class="cat" onclick="filterProducts('PC',this)">▱ PC</button>
+ <button class="cat active" data-cat="NON ROOT" onclick="filterProducts('NON ROOT',this)">NON ROOT</button>
+ <button class="cat" data-cat="ROOT" onclick="filterProducts('ROOT',this)">♛ ROOT</button>
+ <button class="cat" data-cat="IPHONE" onclick="filterProducts('IPHONE',this)"> IPHONE</button>
+ <button class="cat" data-cat="PC" onclick="filterProducts('PC',this)">▱ PC</button>
 </nav>
 <div class="section-title" id="categoryTitle">NON ROOT</div>
-<section class="products" id="grid"></section>
+<section class="products" id="grid"><div class="empty">প্রোডাক্ট এখনো যোগ করা হয়নি।</div></section>
+
 <section class="panel" id="checkout">
- <h2>অর্ডার / Checkout</h2>
- <div id="cartlist" class="muted"></div>
+ <h2>অর্ডার / Checkout</h2><div id="cartlist" class="muted"></div>
  <h3>মোট: ৳<span id="total">0</span></h3>
- <label class="field">আপনার নাম</label>
- <input id="customerName" maxlength="60" placeholder="নাম">
- <label class="field">মোবাইল নম্বর</label>
- <input id="customerPhone" maxlength="11" placeholder="01XXXXXXXXX">
- <label class="field">পেমেন্ট পদ্ধতি</label>
- <select id="method" onchange="updatePayment()">
-  <option value="bKash">bKash Personal</option>
-  <option value="Nagad">Nagad Personal</option>
- </select>
- <div class="notice" id="paymentInfo">নম্বর: 01820084221</div>
- <label class="field">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
- <input id="payer" maxlength="11" placeholder="01XXXXXXXXX">
- <label class="field">Transaction ID</label>
- <input id="trx" maxlength="40" placeholder="TrxID">
- <button class="primary" onclick="submitOrder()">অর্ডার জমা দিন</button>
- <div id="result"></div>
+ <label class="field">আপনার নাম</label><input id="customerName" maxlength="60" placeholder="নাম">
+ <label class="field">মোবাইল নম্বর</label><input id="customerPhone" maxlength="11" inputmode="numeric" placeholder="01XXXXXXXXX">
+ <label class="field">পেমেন্ট পদ্ধতি</label><select id="method" onchange="updatePayment()"><option value="bKash">bKash Personal</option><option value="Nagad">Nagad Personal</option></select>
+ <div class="notice" id="paymentInfo">bKash/Nagad নম্বর: 01820084221</div>
+ <label class="field">যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="payer" maxlength="11" inputmode="numeric" placeholder="01XXXXXXXXX">
+ <label class="field">Transaction ID</label><input id="trx" maxlength="40" placeholder="TrxID">
+ <button class="btn primary full" onclick="submitOrder()">অর্ডার জমা দিন</button><div id="result" class="muted"></div>
 </section>
-<section class="panel" id="orders">
- <h2>আমার অর্ডার</h2>
- <div id="orderlist"></div>
-</section>
+<section class="panel" id="orders"><h2>আমার অর্ডার</h2><div id="orderlist"><div class="empty">অর্ডার দেখতে Login করুন।</div></div></section>
 <section class="panel" id="admin">
- <h2>Admin Demo</h2>
- <p class="notice">এটি Local Demo।</p>
- <div id="adminlist"></div>
+ <h2>Admin Panel</h2><div class="notice">প্রোডাক্ট, File &amp; Setup এবং অর্ডার পরিচালনার জন্য Admin হিসেবে Login করুন।</div>
+ <div id="adminTools" hidden>
+  <h3>নতুন প্রোডাক্ট যোগ করুন</h3>
+  <label class="field">ক্যাটাগরি</label><select id="pCategory"><option>NON ROOT</option><option>ROOT</option><option>IPHONE</option><option>PC</option></select>
+  <label class="field">প্রোডাক্টের নাম</label><input id="pName" maxlength="80" placeholder="প্রোডাক্টের নাম">
+  <label class="field">দাম (টাকা)</label><input id="pPrice" type="number" min="0" step="1" placeholder="যেমন 100">
+  <label class="field">বিবরণ</label><textarea id="pDesc" maxlength="1000" placeholder="প্রোডাক্ট সম্পর্কে লিখুন"></textarea>
+   <button class="btn primary full" onclick="addProduct()">প্রোডাক্ট যোগ করুন</button>
+  <h3 style="margin-top:22px">প্রোডাক্ট পরিচালনা</h3><div id="adminProducts"></div>
+  <h3 style="margin-top:22px">সব অর্ডার</h3><div id="adminOrders"></div>
+ </div>
+ <div id="adminLoginHint" class="muted">Admin ইমেইল দিয়ে Login করলে Admin Panel খুলবে।</div>
 </section>
 <section class="panel" id="account">
  <h2>আমার Account</h2>
  <div id="authSignedOut">
-  <label class="field">ইমেইল</label>
-  <input id="authEmail" type="email" placeholder="আপনার ইমেইল">
-  <label class="field">পাসওয়ার্ড</label>
-  <input id="authPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
-  <button class="primary" id="authLogin" style="width:100%;margin-top:12px">Login করুন</button>
-  <button class="secondary" id="authRegister" style="width:100%;margin-top:8px">নতুন Account তৈরি করুন</button>
-  <button class="secondary" id="authReset" style="width:100%;margin-top:8px">পাসওয়ার্ড ভুলে গেছেন?</button>
+  <label class="field">ইমেইল</label><input id="authEmail" type="email" placeholder="আপনার ইমেইল">
+  <label class="field">পাসওয়ার্ড</label><input id="authPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
+  <button class="btn primary full" id="authLogin">Login করুন</button><button class="btn secondary full" id="authRegister">নতুন Account তৈরি করুন</button><button class="btn secondary full" id="authReset">পাসওয়ার্ড ভুলে গেছেন?</button>
  </div>
- <div id="authSignedIn" hidden>
-  <p>Login হয়েছে: <b id="authUserEmail"></b></p>
-  <button class="secondary" id="authLogout">Logout করুন</button>
- </div>
+ <div id="authSignedIn" hidden><p>Login হয়েছে: <b id="authUserEmail"></b></p><p class="muted">প্রোফাইল ছবি আপলোড আপাতত বন্ধ আছে।</p><button class="btn danger full" id="authLogout">Logout করুন</button></div>
  <p id="authMessage" class="muted">Login অথবা নতুন Account তৈরি করুন।</p>
 </section>
+<section class="panel" id="setupPanel"><h2 id="setupTitle">File &amp; Setup</h2><div id="setupList"></div><button class="btn secondary full" onclick="showPanel('home')">ফিরে যান</button></section>
 </div>
+<button class="help" onclick="contactTelegram()" aria-label="Telegram">✈</button>
+<nav class="bottom">
+ <button class="navbtn active" onclick="showPanel('home',this)"><b>⌂</b>Home</button>
+ <button class="navbtn" onclick="showPanel('orders',this)"><b>▤</b>Orders</button>
+ <button class="navbtn" onclick="showPanel('checkout',this)"><b>🛒</b>Cart</button>
+ <button class="navbtn" onclick="showPanel('admin',this)"><b>⚙</b>Admin</button>
+ <button class="navbtn" onclick="showPanel('account',this)"><b>◉</b>Account</button>
+</nav>
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getAuth,onAuthStateChanged,signInWithEmailAndPassword,createUserWithEmailAndPassword,sendPasswordResetEmail,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import {getFirestore,collection,addDoc,doc,getDoc,getDocs,query,where,updateDoc,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+/* প্রথমবার ব্যবহারের আগে নিচের দুইটি মান বসান */
+const ADMIN_EMAIL="noyonkhan1438@gmail.com";
+const TELEGRAM_USERNAME="YOUR_TELEGRAM_USERNAME";
+const BKASH_NUMBER="01820084221";
+const NAGAD_NUMBER="01820084221";
+const firebaseConfig={
+ apiKey:"AIzaSyCYHhY1taAVE3cbI2SYnIrjLkDn5l6R2mw",
+ authDomain:"panel-shop-pro.firebaseapp.com",
+ projectId:"panel-shop-pro",
+ storageBucket:"panel-shop-pro.firebasestorage.app",
+ messagingSenderId:"75894314937",
+ appId:"1:75894314937:web:2411476dfeeae0897f4868",
+ measurementId:"G-EHZL1W4B7E"
+};
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const cats=["NON ROOT","ROOT","IPHONE","PC"];
+let currentUser=null,isAdmin=false,activeCategory="NON ROOT",products=[],cart=[],myOrders=[],allOrders=[];
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const money=n=>Number(n||0).toLocaleString("en-US");
+window.showPanel=(id,btn)=>{
+ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("show"));
+ if(id==="home"){document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");window.scrollTo({top:0,behavior:"smooth"});return}
+ const panel=$(id);if(panel)panel.classList.add("show");
+ document.querySelectorAll(".navbtn").forEach(b=>b.classList.remove("active"));if(btn)btn.classList.add("active");
+ if(id==="checkout")renderCart();if(id==="orders")loadMyOrders();if(id==="admin")renderAdmin();
+ panel?.scrollIntoView({behavior:"smooth",block:"start"});
+};
+window.cartView=()=>window.showPanel("checkout");
+window.filterProducts=(cat,btn)=>{activeCategory=cat;document.querySelectorAll(".cat").forEach(b=>b.classList.remove("active"));btn?.classList.add("active");$("categoryTitle").textContent=cat;renderProducts()};
+window.updatePayment=()=>{const m=$("method").value;$("paymentInfo").textContent=`${m} Personal নম্বর: ${m==="bKash"?BKASH_NUMBER:NAGAD_NUMBER}। টাকা পাঠানোর পর Payer নম্বর ও Transaction ID দিন।`};
+window.contactTelegram=()=>{if(!TELEGRAM_USERNAME||TELEGRAM_USERNAME==="YOUR_TELEGRAM_USERNAME"){alert("প্রথমে কোডে TELEGRAM_USERNAME বসাতে হবে।");return}window.open("https://t.me/"+encodeURIComponent(TELEGRAM_USERNAME.replace(/^@/,"")),"_blank","noopener")};
+function msg(id,text){$(id).textContent=text}
+async function loadProducts(){
+ try{const snap=await getDocs(collection(db,"products"));products=snap.docs.map(d=>({id:d.id,...d.data()}));renderProducts();renderAdminProducts()}
+ catch(e){console.error(e);$("grid").innerHTML='<div class="empty">প্রোডাক্ট লোড হয়নি। Firebase Firestore চালু ও Rules সেট করুন।</div>'}
+}
+function renderProducts(){
+ const list=products.filter(p=>p.category===activeCategory);
+ $("grid").innerHTML=list.length?list.map(p=>`<article class="product"><div class="product-art">🎮</div><div class="product-content"><div class="product-name">${esc(p.name)}</div><div class="product-desc">${esc(p.description||"")}</div><div class="price">৳${money(p.price)}</div><button class="btn primary full" onclick="addToCart('${p.id}')">কার্টে যোগ করুন</button><button class="btn setup full" onclick="openSetup('${p.id}')">File &amp; Setup</button></div></article>`).join(""):'<div class="empty">এই ক্যাটাগরিতে এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</div>';
+}
+window.addToCart=id=>{const p=products.find(x=>x.id===id);if(!p)return;cart.push({id:p.id,name:p.name,price:Number(p.price)||0});$("cartCount").textContent=cart.length;renderCart();alert("কার্টে যোগ হয়েছে।")};
+function renderCart(){
+ $("cartCount").textContent=cart.length;
+ $("cartlist").innerHTML=cart.length?cart.map((p,i)=>`<div class="row card"><span>${esc(p.name)} — ৳${money(p.price)}</span><button class="btn danger" style="flex:0 0 auto" onclick="removeCart(${i})">বাদ দিন</button></div>`).join(""):'<div class="empty">কার্ট খালি। আগে প্রোডাক্ট যোগ করুন।</div>';
+ $("total").textContent=money(cart.reduce((s,p)=>s+p.price,0));
+}
+window.removeCart=i=>{cart.splice(i,1);renderCart()};
+window.submitOrder=async()=>{
+ if(!currentUser){alert("অর্ডার করতে আগে Login করুন।");window.showPanel("account");return}
+ if(!cart.length){alert("কার্টে কোনো প্রোডাক্ট নেই।");return}
+ const name=$("customerName").value.trim(),phone=$("customerPhone").value.trim(),payer=$("payer").value.trim(),trx=$("trx").value.trim();
+ if(!name||!/^01[0-9]{9}$/.test(phone)||!/^01[0-9]{9}$/.test(payer)||!trx){alert("নাম, সঠিক ১১ সংখ্যার মোবাইল, Payer নম্বর ও Transaction ID পূরণ করুন।");return}
+ const btn=document.querySelector("#checkout .primary");btn.disabled=true;btn.textContent="জমা হচ্ছে...";
+ try{
+  const total=cart.reduce((s,p)=>s+p.price,0);
+  const refDoc=await addDoc(collection(db,"orders"),{uid:currentUser.uid,email:currentUser.email,name,phone,items:cart,total,paymentMethod:$("method").value,payer,trx,status:"Pending",createdAt:serverTimestamp()});
+  cart=[];renderCart();$("result").textContent="অর্ডার জমা হয়েছে। Order ID: "+refDoc.id;alert("অর্ডার জমা হয়েছে।");
+ }catch(e){console.error(e);alert("অর্ডার জমা হয়নি: "+e.message)}
+ finally{btn.disabled=false;btn.textContent="অর্ডার জমা দিন"}
+};
+async function loadMyOrders(){
+ if(!currentUser){$("orderlist").innerHTML='<div class="empty">অর্ডার দেখতে Login করুন।</div>';return}
+ try{const q=query(collection(db,"orders"),where("uid","==",currentUser.uid));const s=await getDocs(q);myOrders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));$("orderlist").innerHTML=myOrders.length?myOrders.map(o=>`<div class="order"><b>Order:</b> ${esc(o.id)}<br><b>পণ্য:</b> ${esc((o.items||[]).map(x=>x.name).join(", "))}<br><b>মোট:</b> ৳${money(o.total)}<br><b>স্ট্যাটাস:</b> <span class="badge">${esc(o.status||"Pending")}</span></div>`).join(""):'<div class="empty">এখনো কোনো অর্ডার নেই।</div>'}
+ catch(e){$("orderlist").textContent="অর্ডার লোড হয়নি: "+e.message}
+}
+window.addProduct=async()=>{
+ if(!isAdmin)return alert("Admin অনুমতি নেই।");
+ const category=$("pCategory").value,name=$("pName").value.trim(),price=Number($("pPrice").value),description=$("pDesc").value.trim();
+ if(!name||!Number.isFinite(price)||price<0)return alert("প্রোডাক্টের নাম ও সঠিক দাম দিন।");
+ if(products.filter(p=>p.category===category).length>=4)return alert("এই ক্যাটাগরিতে সর্বোচ্চ ৪টি প্রোডাক্ট যোগ করা যাবে।");
+ try{await addDoc(collection(db,"products"),{category,name,price,description,resources:[],createdAt:serverTimestamp()});
+ $("pName").value="";$("pPrice").value="";$("pDesc").value="";await loadProducts();alert("প্রোডাক্ট যোগ হয়েছে।")}
+ catch(e){alert("প্রোডাক্ট যোগ হয়নি: "+e.message)}
+};
+function renderAdminProducts(){
+ if(!isAdmin)return;
+ $("adminProducts").innerHTML=products.length?products.map(p=>`<div class="card"><b>${esc(p.name)}</b> <span class="badge">${esc(p.category)}</span><div class="muted">৳${money(p.price)}</div><div class="row"><button class="btn secondary" onclick="editProduct('${p.id}')">Edit</button><button class="btn danger" onclick="deleteProduct('${p.id}')">Delete</button><button class="btn setup" onclick="manageResources('${p.id}')">File &amp; Setup</button></div></div>`).join(""):'<div class="empty">কোনো প্রোডাক্ট নেই।</div>';
+}
+window.editProduct=async id=>{
+ const p=products.find(x=>x.id===id);if(!p)return;
+ const name=prompt("প্রোডাক্টের নাম",p.name);if(name===null)return;
+ const price=prompt("দাম",p.price);if(price===null)return;
+ const description=prompt("বিবরণ",p.description||"");if(description===null)return;
+ if(!name.trim()||!Number.isFinite(Number(price))||Number(price)<0)return alert("নাম বা দাম সঠিক নয়।");
+ try{await updateDoc(doc(db,"products",id),{name:name.trim(),price:Number(price),description});await loadProducts();alert("আপডেট হয়েছে।")}catch(e){alert(e.message)}
+};
+window.deleteProduct=async id=>{if(!isAdmin||!confirm("এই প্রোডাক্ট মুছে ফেলবেন?"))return;try{await deleteDoc(doc(db,"products",id));await loadProducts()}catch(e){alert(e.message)}};
+window.manageResources=async id=>{
+ const p=products.find(x=>x.id===id);if(!p)return;
+ let resources=Array.isArray(p.resources)?[...p.resources]:[];
+ const choice=prompt("File & Setup পরিচালনা:\\n1 = নতুন অপশন যোগ\\n2 = অপশন Edit\\n3 = অপশন Delete\\nবর্তমান অপশন: "+resources.map((r,i)=>(i+1)+". "+r.name).join(" | "));
+ if(choice===null)return;
+ try{
+  if(choice==="1"){
+   if(resources.length>=4)throw new Error("সর্বোচ্চ ৪টি অপশন রাখা যাবে।");
+   const name=prompt("Setup অপশনের নাম");if(name===null||!name.trim())return;
+   const url=prompt("Setup link (https:// দিয়ে শুরু)");if(url===null)return;
+   const u=new URL(url);if(!["https:","http:"].includes(u.protocol))throw new Error("লিংক সঠিক নয়।");
+   resources.push({name:name.trim(),url:u.href});
+  }else if(choice==="2"||choice==="3"){
+   if(!resources.length)throw new Error("এখনো কোনো অপশন যোগ করা হয়নি।");
+   const n=Number(prompt("কোন নম্বরের অপশন? (1-"+resources.length+")"));
+   if(!Number.isInteger(n)||n<1||n>resources.length)return;
+   if(choice==="3"){if(!confirm("এই অপশনটি মুছে ফেলবেন?"))return;resources.splice(n-1,1)}
+   else{
+    const name=prompt("নতুন নাম",resources[n-1].name);if(name===null||!name.trim())return;
+    const url=prompt("নতুন লিংক",resources[n-1].url);if(url===null)return;
+    const u=new URL(url);if(!["https:","http:"].includes(u.protocol))throw new Error("লিংক সঠিক নয়।");
+    resources[n-1]={name:name.trim(),url:u.href};
+   }
+  }else{return}
+  await updateDoc(doc(db,"products",id),{resources});await loadProducts();alert("File & Setup আপডেট হয়েছে।");
+ }catch(e){alert(e.message)}
+};
+window.openSetup=id=>{
+ const p=products.find(x=>x.id===id);if(!p)return;
+ $("setupTitle").textContent=p.name+" — File & Setup";
+ const rs=Array.isArray(p.resources)?p.resources:[];
+ $("setupList").innerHTML=rs.length?rs.map(r=>`<div class="card"><b>${esc(r.name)}</b><a class="btn primary full" style="display:block;text-align:center;text-decoration:none" href="${esc(r.url)}" target="_blank" rel="noopener">লিংক খুলুন</a></div>`).join(""):'<div class="empty">এই প্রোডাক্টের জন্য এখনো কোনো Setup লিংক দেওয়া হয়নি।</div>';
+ window.showPanel("setupPanel");
+};
+async function renderAdmin(){
+ $("adminTools").hidden=!isAdmin;$("adminLoginHint").hidden=isAdmin;
+ if(!isAdmin)return;
+ renderAdminProducts();
+ try{const s=await getDocs(collection(db,"orders"));allOrders=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.createdAt?.seconds||0)-(a.createdAt?.seconds||0));
+ $("adminOrders").innerHTML=allOrders.length?allOrders.map(o=>`<div class="order"><b>${esc(o.name||o.email)}</b><br>${esc(o.phone||"")} • ৳${money(o.total)}<br>পণ্য: ${esc((o.items||[]).map(x=>x.name).join(", "))}<br>পেমেন্ট: ${esc(o.paymentMethod)} • Trx: ${esc(o.trx)}<br><label class="field">স্ট্যাটাস</label><select id="status_${o.id}"><option ${o.status==="Pending"?"selected":""}>Pending</option><option ${o.status==="Paid"?"selected":""}>Paid</option><option ${o.status==="Processing"?"selected":""}>Processing</option><option ${o.status==="Completed"?"selected":""}>Completed</option><option ${o.status==="Cancelled"?"selected":""}>Cancelled</option></select><button class="btn primary full" onclick="updateOrderStatus('${o.id}')">স্ট্যাটাস সংরক্ষণ</button></div>`).join(""):'<div class="empty">এখনো কোনো অর্ডার নেই।</div>'}
+ catch(e){$("adminOrders").textContent="অর্ডার লোড হয়নি: "+e.message}
+}
+window.updateOrderStatus=async id=>{try{const status=$("status_"+id).value;await updateDoc(doc(db,"orders",id),{status});alert("অর্ডারের স্ট্যাটাস আপডেট হয়েছে।");await renderAdmin()}catch(e){alert(e.message)}};
+$("authLogin").onclick=async()=>{try{await signInWithEmailAndPassword(auth,$("authEmail").value.trim(),$("authPassword").value)}catch(e){msg("authMessage","Login হয়নি: "+e.message)}};
+$("authRegister").onclick=async()=>{try{await createUserWithEmailAndPassword(auth,$("authEmail").value.trim(),$("authPassword").value)}catch(e){msg("authMessage","Account তৈরি হয়নি: "+e.message)}};
+$("authReset").onclick=async()=>{const email=$("authEmail").value.trim();if(!email)return msg("authMessage","আগে ইমেইল লিখুন।");try{await sendPasswordResetEmail(auth,email);msg("authMessage","Password reset email পাঠানো হয়েছে।")}catch(e){msg("authMessage",e.message)}};
+$("authLogout").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,async user=>{
+ currentUser=user;isAdmin=!!user&&ADMIN_EMAIL!=="YOUR_ADMIN_EMAIL_HERE"&&user.email?.toLowerCase()===ADMIN_EMAIL.toLowerCase();
+ $("authSignedOut").hidden=!!user;$("authSignedIn").hidden=!user;$("customerAvatar").hidden=!user;
+ if(user){$("authUserEmail").textContent=user.email||"";msg("authMessage",isAdmin?"Admin হিসেবে Login হয়েছে।":"Login সফল হয়েছে।");
+  $("customerAvatar").src="https://ui-avatars.com/api/?name="+encodeURIComponent(user.email||"User");
+ }else{$("customerAvatar").src="";msg("authMessage","Login অথবা নতুন Account তৈরি করুন।")}
+ $("adminTools").hidden=!isAdmin;$("adminLoginHint").hidden=isAdmin;
+ await loadProducts();if(isAdmin)await renderAdmin();
+});
+loadProducts();renderCart();window.updatePayment();
+</script>
+</body>
+</html>
