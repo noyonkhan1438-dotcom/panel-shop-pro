@@ -1,3 +1,4 @@
+
 <!doctype html>
 <html lang="bn">
 <head>
@@ -6,28 +7,54 @@
 <title>PANEL SHOP PRO</title>
 <style>
 :root{--purple:#7138dc;--pink:#ef1680;--ink:#171a25;--muted:#6b7280;--line:#e7e8ef;--bg:#f7f7fb;--green:#20a35b}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif}
-button,input,select{font:inherit}button{cursor:pointer;border:0}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:system-ui,-apple-system,"Noto Sans Bengali",Arial,sans-serif}
+button,input,select{font:inherit}
+button{cursor:pointer;border:0}
 .app{max-width:760px;margin:auto;background:white;min-height:100vh;padding-bottom:92px;box-shadow:0 0 35px #1111}
 .top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid #eee;padding:12px 16px;display:flex;align-items:center;gap:10px}
-.brand{display:flex;align-items:center;gap:8px;flex:1;font-weight:900;font-size:20px;letter-spacing:-.7px;color:#15213a}.brand span{color:var(--purple)}.brand small{font-size:10px;display:block;letter-spacing:1px;color:#8b8b98}
+.brand{display:flex;align-items:center;gap:8px;flex:1;font-weight:900;font-size:20px;color:#15213a}
+.brand span{color:var(--purple)}
+.brand small{font-size:10px;color:#8b8b98}
 .pill{border-radius:30px;padding:10px 13px;background:#fff0f7;color:var(--pink);font-weight:800;border:1px solid #ffd1e7}
 .avatar{width:38px;height:38px;border-radius:50%;display:grid;place-items:center;background:var(--purple);color:#fff;font-weight:800}
-.banner{margin:14px 14px 8px;border-radius:22px;overflow:hidden;background:linear-gradient(125deg,#180f35,#4821a6 55%,#f51b86);color:#fff;min-height:190px;padding:20px;display:flex;align-items:center;position:relative}
-.banner:after{content:"";position:absolute;width:180px;height:180px;border-radius:50%;background:#ffffff15;right:-45px;top:-30px}
-.banner .copy{position:relative;z-index:1;max-width:75%}.banner .eyebrow{font-size:11px;font-weight:900;color:#cfc0ff;letter-spacing:1.5px}.banner h1{font-size:clamp(27px,7vw,42px);line-height:1.08;margin:9px 0}.banner p{font-size:13px;margin:0;color:#e8ddff}.banner .symbol{position:absolute;right:15px;bottom:18px;font-size:65px;filter:drop-shadow(0 8px 8px #0005)}
-.dots{display:flex;justify-content:center;gap:8px;margin:12px}.dots i{width:8px;height:8px;background:#d7dce5;border-radius:50%}.dots i:nth-child(2){background:var(--purple)}
-.categories{display:flex;gap:10px;overflow:auto;padding:12px 14px 18px;scrollbar-width:none}.cat{white-space:nowrap;border:1.5px solid #e2e4ec;border-radius:28px;padding:12px 17px;background:white;font-weight:850;color:#202638;box-shadow:0 3px 7px #161b2a0a}.cat.active{background:var(--purple);color:#fff;border-color:var(--purple);box-shadow:0 5px 16px #7138dc44}
-.section-title{display:flex;align-items:center;gap:10px;margin:8px 15px 14px;font-size:22px;font-weight:950}.section-title:before,.section-title:after{content:"";height:3px;background:linear-gradient(90deg,#7138dc00,var(--purple));flex:1}.section-title:after{background:linear-gradient(90deg,var(--purple),#7138dc00)}
+.banner{margin:14px;border-radius:22px;background:linear-gradient(125deg,#180f35,#4821a6 55%,#f51b86);color:#fff;min-height:190px;padding:20px;display:flex;align-items:center;position:relative;overflow:hidden}
+.banner .copy{position:relative;z-index:1;max-width:75%}
+.banner .eyebrow{font-size:11px;font-weight:900;color:#cfc0ff;letter-spacing:1.5px}
+.banner h1{font-size:clamp(27px,7vw,42px);line-height:1.08;margin:9px 0}
+.banner p{font-size:13px;color:#e8ddff}
+.banner .symbol{position:absolute;right:15px;bottom:18px;font-size:65px}
+.dots{display:flex;justify-content:center;gap:8px;margin:12px}
+.dots i{width:8px;height:8px;background:#d7dce5;border-radius:50%}
+.categories{display:flex;gap:10px;overflow:auto;padding:12px 14px 18px}
+.cat{white-space:nowrap;border:1.5px solid #e2e4ec;border-radius:28px;padding:12px 17px;background:white;font-weight:850}
+.cat.active{background:var(--purple);color:#fff;border-color:var(--purple)}
+.section-title{display:flex;align-items:center;gap:10px;margin:8px 15px 14px;font-size:22px;font-weight:950}
 .products{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;padding:0 14px}
-.product{border:1px solid #e9e4f4;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 5px 14px #20113b0b;min-width:0}
-.product-art{height:150px;display:grid;place-items:center;color:white;font-size:55px;font-weight:900;text-align:center;padding:10px;background:linear-gradient(135deg,#151a2b,#6224b8)}.product:nth-child(4n+2) .product-art{background:linear-gradient(135deg,#31104d,#ed1680)}.product:nth-child(4n+3) .product-art{background:linear-gradient(135deg,#042b45,#087e9d)}.product:nth-child(4n+4) .product-art{background:linear-gradient(135deg,#342000,#e08a00)}
-.product-content{padding:12px}.product-name{font-weight:850;font-size:14px;line-height:1.35;min-height:38px}.price{color:#169653;font-size:21px;font-weight:950;margin:8px 0}.add{width:100%;border-radius:12px;background:#f0eaff;color:var(--purple);padding:10px;font-weight:900}.add:active{transform:scale(.98)}
-.help{position:fixed;right:max(18px,calc((100vw - 760px)/2 + 18px));bottom:104px;border-radius:50%;width:58px;height:58px;background:#fff;color:var(--pink);border:2px solid #ffcee5;box-shadow:0 6px 22px #ef168033;font-size:25px;z-index:6}
-.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);background:#fff;border-top:1px solid #e8e8ef;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 8px calc(9px + env(safe-area-inset-bottom));z-index:7;box-shadow:0 -8px 22px #1b163008}
-.navbtn{background:transparent;color:#252b3b;font-size:11px;font-weight:750;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}.navbtn b{font-size:23px;line-height:25px}.navbtn.active{color:var(--purple)}.navbtn.plus b{width:56px;height:56px;border-radius:50%;margin-top:-30px;background:linear-gradient(145deg,#a56bff,var(--purple));color:white;display:grid;place-items:center;border:5px solid white;box-shadow:0 5px 12px #7138dc44}
-.panel{display:none;margin:18px 14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}.panel.show{display:block}.panel h2{margin:0 0 12px}.field{display:block;margin:12px 0 5px;color:#52596b;font-size:13px;font-weight:700}.panel input,.panel select{width:100%;border:1px solid #dfe2eb;border-radius:10px;padding:12px;background:#fafbff;color:#171a25}.primary{background:var(--purple);color:white;border-radius:12px;padding:12px 16px;font-weight:850}.secondary{background:#edf0f6;color:#202638;border-radius:10px;padding:10px 12px;font-weight:800}.notice{background:#fff8e8;border-left:4px solid #f1a42b;padding:12px;border-radius:8px;color:#71531d;font-size:12px;line-height:1.6;margin-top:12px}.order{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.7}.muted{color:var(--muted);font-size:13px}
-@media(min-width:600px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}.product-art{height:170px}}
+.product{border:1px solid #e9e4f4;border-radius:20px;overflow:hidden;background:#fff;min-width:0}
+.product-art{height:150px;display:grid;place-items:center;color:white;font-size:55px;background:linear-gradient(135deg,#151a2b,#6224b8)}
+.product-content{padding:12px}
+.product-name{font-weight:850;font-size:14px;min-height:38px}
+.price{color:#169653;font-size:21px;font-weight:950;margin:8px 0}
+.add{width:100%;border-radius:12px;background:#f0eaff;color:var(--purple);padding:10px;font-weight:900}
+.help{position:fixed;right:18px;bottom:104px;border-radius:50%;width:58px;height:58px;background:#fff;color:var(--pink);font-size:25px;z-index:6}
+.bottom{position:fixed;bottom:0;left:50%;transform:translateX(-50%);width:min(760px,100%);background:#fff;border-top:1px solid #e8e8ef;display:grid;grid-template-columns:repeat(5,1fr);padding:9px 8px;z-index:7}
+.navbtn{background:transparent;color:#252b3b;font-size:11px;font-weight:750;padding:5px 2px;display:flex;flex-direction:column;align-items:center;gap:4px}
+.navbtn b{font-size:23px}
+.navbtn.active{color:var(--purple)}
+.navbtn.plus b{width:56px;height:56px;border-radius:50%;margin-top:-30px;background:var(--purple);color:white;display:grid;place-items:center;border:5px solid white}
+.panel{display:none;margin:18px 14px;padding:16px;border:1px solid var(--line);border-radius:18px;background:#fff}
+.panel.show{display:block}
+.panel h2{margin:0 0 12px}
+.field{display:block;margin:12px 0 5px;color:#52596b;font-size:13px;font-weight:700}
+.panel input,.panel select{width:100%;border:1px solid #dfe2eb;border-radius:10px;padding:12px;background:#fafbff;color:#171a25}
+.primary{background:var(--purple);color:white;border-radius:12px;padding:12px 16px;font-weight:850}
+.secondary{background:#edf0f6;color:#202638;border-radius:10px;padding:10px 12px;font-weight:800}
+.notice{background:#fff8e8;border-left:4px solid #f1a42b;padding:12px;border-radius:8px;color:#71531d;font-size:12px;line-height:1.6;margin-top:12px}
+.order{border:1px solid var(--line);border-radius:12px;padding:12px;margin:10px 0;font-size:13px;line-height:1.7}
+.muted{color:var(--muted);font-size:13px}
+[hidden]{display:none!important}
+@media(min-width:600px){.products{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 </head>
 <body>
@@ -37,65 +64,68 @@ button,input,select{font:inherit}button{cursor:pointer;border:0}
  <button class="pill" onclick="cartView()">▣ ৳<span id="wallet">0</span></button>
  <div class="avatar">PS</div>
 </header>
-<section class="banner"><div class="copy"><div class="eyebrow">PANEL SHOP PRO • DIGITAL STORE</div><h1>আপনার পছন্দের<br>গেমিং রিসোর্স</h1><p>সহজ অর্ডার • দ্রুত সাপোর্ট • নিরাপদ পেমেন্ট</p></div><div class="symbol">🎮</div></section>
+<section class="banner">
+ <div class="copy">
+  <div class="eyebrow">PANEL SHOP PRO • DIGITAL STORE</div>
+  <h1>আপনার পছন্দের<br>গেমিং রিসোর্স</h1>
+  <p>সহজ অর্ডার • দ্রুত সাপোর্ট • নিরাপদ পেমেন্ট</p>
+ </div>
+ <div class="symbol">🎮</div>
+</section>
 <div class="dots"><i></i><i></i><i></i><i></i></div>
-<nav class="categories" id="categories">
-<button class="cat active" onclick="filterProducts('NON ROOT',this)">NON ROOT</button>
-<button class="cat" onclick="filterProducts('ROOT',this)">♛ ROOT</button>
-<button class="cat" onclick="filterProducts('IPHONE',this)"> IPHONE</button>
-<button class="cat" onclick="filterProducts('PC',this)">▱ PC</button>
+<nav class="categories">
+ <button class="cat active" onclick="filterProducts('NON ROOT',this)">NON ROOT</button>
+ <button class="cat" onclick="filterProducts('ROOT',this)">♛ ROOT</button>
+ <button class="cat" onclick="filterProducts('IPHONE',this)"> IPHONE</button>
+ <button class="cat" onclick="filterProducts('PC',this)">▱ PC</button>
 </nav>
 <div class="section-title" id="categoryTitle">NON ROOT</div>
 <section class="products" id="grid"></section>
 <section class="panel" id="checkout">
- <div style="display:flex;justify-content:space-between;align-items:center"><h2>অর্ডার / Checkout</h2><button class="secondary" onclick="closePanel('checkout')">বন্ধ</button></div>
- <div id="cartlist" class="muted"></div><h3>মোট: ৳<span id="total">0</span></h3>
- <label class="field">আপনার নাম</label><input id="customerName" maxlength="60" placeholder="নাম">
- <label class="field">মোবাইল নম্বর</label><input id="customerPhone" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
- <label class="field">পেমেন্ট পদ্ধতি</label><select id="method" onchange="updatePayment()"><option value="bKash">bKash Personal</option><option value="Nagad">Nagad Personal</option></select>
- <div class="notice" id="paymentInfo">bKash/Nagad নম্বর: <b>01820084221</b><br>Send Money করার আগে নম্বর ও মোট টাকা মিলিয়ে নিন।</div>
- <label class="field">যে নম্বর থেকে টাকা পাঠিয়েছেন</label><input id="payer" inputmode="numeric" maxlength="11" placeholder="01XXXXXXXXX">
- <label class="field">Transaction ID</label><input id="trx" maxlength="40" placeholder="TrxID">
- <button class="primary" style="margin-top:14px;width:100%" onclick="submitOrder()">অর্ডার জমা দিন</button><div id="result" aria-live="polite"></div>
- <div class="notice">এটি Manual Payment Demo। অর্ডার জমা দিলেই পেমেন্ট নিশ্চিত হয় না। PIN/OTP কখনো দেবেন না।</div>
+ <h2>অর্ডার / Checkout</h2>
+ <div id="cartlist" class="muted"></div>
+ <h3>মোট: ৳<span id="total">0</span></h3>
+ <label class="field">আপনার নাম</label>
+ <input id="customerName" maxlength="60" placeholder="নাম">
+ <label class="field">মোবাইল নম্বর</label>
+ <input id="customerPhone" maxlength="11" placeholder="01XXXXXXXXX">
+ <label class="field">পেমেন্ট পদ্ধতি</label>
+ <select id="method" onchange="updatePayment()">
+  <option value="bKash">bKash Personal</option>
+  <option value="Nagad">Nagad Personal</option>
+ </select>
+ <div class="notice" id="paymentInfo">নম্বর: 01820084221</div>
+ <label class="field">যে নম্বর থেকে টাকা পাঠিয়েছেন</label>
+ <input id="payer" maxlength="11" placeholder="01XXXXXXXXX">
+ <label class="field">Transaction ID</label>
+ <input id="trx" maxlength="40" placeholder="TrxID">
+ <button class="primary" onclick="submitOrder()">অর্ডার জমা দিন</button>
+ <div id="result"></div>
 </section>
-<section class="panel" id="orders"><div style="display:flex;justify-content:space-between"><h2>আমার অর্ডার</h2><button class="secondary" onclick="closePanel('orders')">বন্ধ</button></div><div id="orderlist"></div></section>
-<section class="panel" id="admin"><div style="display:flex;justify-content:space-between"><h2>Admin Demo</h2><button class="secondary" onclick="closePanel('admin')">বন্ধ</button></div><p class="notice">এটি শুধু এই ব্রাউজারের Local Demo। সব ক্রেতার অর্ডার দেখতে Backend/Database লাগবে।</p><div id="adminlist"></div></section>
+<section class="panel" id="orders">
+ <h2>আমার অর্ডার</h2>
+ <div id="orderlist"></div>
+</section>
+<section class="panel" id="admin">
+ <h2>Admin Demo</h2>
+ <p class="notice">এটি Local Demo।</p>
+ <div id="adminlist"></div>
+</section>
+<section class="panel" id="account">
+ <h2>আমার Account</h2>
+ <div id="authSignedOut">
+  <label class="field">ইমেইল</label>
+  <input id="authEmail" type="email" placeholder="আপনার ইমেইল">
+  <label class="field">পাসওয়ার্ড</label>
+  <input id="authPassword" type="password" placeholder="কমপক্ষে ৬ অক্ষর">
+  <button class="primary" id="authLogin" style="width:100%;margin-top:12px">Login করুন</button>
+  <button class="secondary" id="authRegister" style="width:100%;margin-top:8px">নতুন Account তৈরি করুন</button>
+  <button class="secondary" id="authReset" style="width:100%;margin-top:8px">পাসওয়ার্ড ভুলে গেছেন?</button>
+ </div>
+ <div id="authSignedIn" hidden>
+  <p>Login হয়েছে: <b id="authUserEmail"></b></p>
+  <button class="secondary" id="authLogout">Logout করুন</button>
+ </div>
+ <p id="authMessage" class="muted">Login অথবা নতুন Account তৈরি করুন।</p>
+</section>
 </div>
-<button class="help" aria-label="সাহায্য" onclick="alert('সাপোর্টের জন্য আপনার Telegram লিংক যোগ করুন।')">➤</button>
-<nav class="bottom">
-<button class="navbtn active" onclick="homeView(this)"><b>⌂</b>Home</button>
-<button class="navbtn" onclick="ordersView(this)"><b>⟳</b>Reset Key</button>
-<button class="navbtn plus" onclick="cartView(this)"><b>＋</b>Add Fund</button>
-<button class="navbtn" onclick="ordersView(this)"><b>⚿</b>My Keys</button>
-<button class="navbtn" onclick="adminView(this)"><b>♙</b>Account</button>
-</nav>
-<script>
-const PAYMENT_NUMBER="01820084221";
-const products=[
- ["REZZX MODS PANEL","NON ROOT",10,"🔥"],["DRIP WIRE ANDROID","NON ROOT",20,"⚡"],["HUD Layout Guide","NON ROOT",149,"🎯"],["Sensitivity Guide","NON ROOT",99,"⚙️"],
- ["Root Training Pack","ROOT",199,"♛"],["Root HUD Preset","ROOT",149,"🎮"],["iPhone Setup Guide","IPHONE",99,"🍎"],["iOS Training Pack","IPHONE",149,"📱"],["PC Gaming Guide","PC",199,"🖥️"],["PC Practice Pack","PC",249,"🏆"]
-];
-let cart=[],orders=loadOrders(),activeCategory="NON ROOT";
-function loadOrders(){try{return JSON.parse(localStorage.getItem("psp_orders")||"[]")}catch(e){return[]}}
-function saveOrders(){try{localStorage.setItem("psp_orders",JSON.stringify(orders))}catch(e){alert("অর্ডার সংরক্ষণ করা যায়নি")}}
-function escapeHTML(v){return String(v).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))}
-function draw(){let list=products.map((p,i)=>({...p,i})).filter(p=>p[1]===activeCategory);document.getElementById("grid").innerHTML=list.map(p=>`<article class="product"><div class="product-art">${p[3]}</div><div class="product-content"><div class="product-name">${escapeHTML(p[0])}</div><div class="price">PRICE ৳${p[2]}</div><button class="add" onclick="add(${p.i})">অর্ডার করুন</button></div></article>`).join("")}
-function filterProducts(cat,btn){activeCategory=cat;document.querySelectorAll(".cat").forEach(x=>x.classList.remove("active"));btn.classList.add("active");document.getElementById("categoryTitle").textContent=cat;draw()}
-function add(i){cart.push(products[i]);document.getElementById("wallet").textContent=cart.reduce((s,p)=>s+p[2],0);alert("Cart-এ যোগ হয়েছে")}
-function show(id){["checkout","orders","admin"].forEach(x=>document.getElementById(x).classList.remove("show"));document.getElementById(id).classList.add("show");document.getElementById(id).scrollIntoView({behavior:"smooth",block:"start"})}
-function closePanel(id){document.getElementById(id).classList.remove("show")}
-function cartView(){show("checkout");document.getElementById("cartlist").innerHTML=cart.length?cart.map(p=>escapeHTML(p[0])+" — ৳"+p[2]).join("<br>"):"Cart খালি";document.getElementById("total").textContent=cart.reduce((s,p)=>s+p[2],0);updatePayment()}
-function updatePayment(){let method=document.getElementById("method").value;document.getElementById("paymentInfo").innerHTML=method+" Personal নম্বর: <b>"+PAYMENT_NUMBER+"</b><br>Send Money করার আগে নম্বর ও মোট টাকা মিলিয়ে নিন."}
-async function copyPaymentNumber(){try{await navigator.clipboard.writeText(PAYMENT_NUMBER);alert("কপি হয়েছে")}catch(e){alert(PAYMENT_NUMBER)}}
-function validPhone(v){return /^01[3-9]\d{8}$/.test(v)}
-function submitOrder(){if(!cart.length)return alert("আগে পণ্য নির্বাচন করুন");let name=document.getElementById("customerName").value.trim(),phone=document.getElementById("customerPhone").value.trim(),payer=document.getElementById("payer").value.trim(),trx=document.getElementById("trx").value.trim(),method=document.getElementById("method").value;if(!name||!phone||!payer||!trx)return alert("সব তথ্য পূরণ করুন");if(!validPhone(phone)||!validPhone(payer))return alert("সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন");let total=cart.reduce((s,p)=>s+p[2],0),order={id:"PSP"+Date.now().toString().slice(-8),name,phone,payer,trx,method,total,items:cart.map(p=>({name:p[0],price:p[2]})),status:"Pending Verification",createdAt:new Date().toLocaleString("bn-BD")};orders.unshift(order);saveOrders();document.getElementById("result").innerHTML=`<div class="notice">অর্ডার জমা হয়েছে। Order ID: <b>${escapeHTML(order.id)}</b><br>Pending Verification</div>`;cart=[];document.getElementById("wallet").textContent="0";document.getElementById("cartlist").textContent="Cart খালি";document.getElementById("total").textContent="0";renderOrders()}
-function renderOrders(){document.getElementById("orderlist").innerHTML=orders.length?orders.map(o=>`<div class="order"><b>${escapeHTML(o.id)}</b> · ৳${o.total}<br>${escapeHTML(o.name)} · ${escapeHTML(o.phone)}<br>${escapeHTML(o.method)} · Payer: ${escapeHTML(o.payer)}<br>TrxID: ${escapeHTML(o.trx)}<br><b>${escapeHTML(o.status)}</b><br><span class="muted">${escapeHTML(o.createdAt)}</span></div>`).join(""):"এখনও কোনো অর্ডার নেই"}
-function setNav(btn){document.querySelectorAll(".navbtn").forEach(x=>x.classList.remove("active"));if(btn)btn.classList.add("active")}
-function homeView(btn){setNav(btn);document.getElementById("checkout").classList.remove("show");document.getElementById("orders").classList.remove("show");document.getElementById("admin").classList.remove("show");window.scrollTo({top:0,behavior:"smooth"})}
-function ordersView(btn){setNav(btn);show("orders");renderOrders()}
-function adminView(btn){setNav(btn);show("admin");document.getElementById("adminlist").innerHTML=orders.length?orders.map((o,i)=>`<div class="order"><b>${escapeHTML(o.id)}</b> · ৳${o.total}<br>${escapeHTML(o.name)} · ${escapeHTML(o.phone)}<br>Payment: ${escapeHTML(o.method)} · TrxID: ${escapeHTML(o.trx)}<br><button class="primary" onclick="setStatus(${i},'Confirmed')">পেমেন্ট যাচাই হয়েছে</button> <button class="secondary" onclick="setStatus(${i},'Rejected')">Reject</button></div>`).join(""):"কোনো অর্ডার নেই"}
-function setStatus(i,status){if(!confirm("পেমেন্ট নিজে যাচাই করেছেন?"))return;orders[i].status=status;saveOrders();adminView();renderOrders()}
-draw();renderOrders();
-</script>
-</body></html>
